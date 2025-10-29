@@ -3,8 +3,12 @@ from flask_sqlalchemy import SQLAlchemy as sa
 from flask_login import UserMixin,LoginManager,login_user, logout_user, login_required, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
 from load_dotenv import load_dotenv
+from datetime import datetime
 import os
+
+
 load_dotenv()
+
 app=Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///project.db' 
 app.config['SECRET_KEY']=os.getenv("SECRETKEY")
@@ -28,6 +32,58 @@ class User(db.Model,UserMixin):
         if self.password_hash is None:
             return False
         return check_password_hash(self.password_hash,password)
+
+class Department(db.Model):
+    id=db.Column(db.Integer,primary_key=True)
+    deptname=db.Column(db.String(80),unique=True,nullable=False)
+    description=db.Column(db.String(200),nullable=True)
+    doctors = db.relationship('Doctor', backref='department', lazy=True)
+
+
+class Doctor(db.Model):
+    id=db.Column(db.Integer,primary_key=True)
+    user_id=db.Column(db.Integer,db.ForeignKey('user.id'),nullable=False)
+    dept_id=db.Column(db.Integer,db.ForeignKey('department.id'),nullable=False)
+    first_name = db.Column(db.String(50), nullable=False)
+    last_name = db.Column(db.String(50), nullable=False)
+    quals=db.Column(db.String(200),nullable=True)
+    bio = db.Column(db.Text, nullable=True)
+    user = db.relationship('User', backref=db.backref('doctor', uselist=False))
+
+
+class Patient(db.Model):
+    id=db.Column(db.Integer,primary_key=True)
+    user_id=db.Column(db.Integer,db.ForeignKey('user.id'),nullable=False)
+    first_name = db.Column(db.String(50), nullable=False)
+    last_name = db.Column(db.String(50), nullable=False)
+    dob=db.Column(db.Date,nullable=True)
+    contact_number = db.Column(db.String(20), nullable=False)
+    bloodgroup=db.Column(db.String(10),nullable=True)
+    allergies=db.Column(db.String(500),nullable=True)
+    address=db.Column(db.String(600),nullable=True)
+    user = db.relationship('User', backref=db.backref('patient', uselist=False))
+
+class Appointment(db.Model):
+    id=db.Column(db.Integer,primary_key=True)
+    patient_id=db.Column(db.Integer,db.ForeignKey('patient.id'),nullable=False)
+    doctor_id=db.Column(db.Integer,db.ForeignKey('doctor.id'),nullable=False)
+    appointment_date=db.Column(db.Date,nullable=False)
+    appointment_time=db.Column(db.DateTime,nullable=True)
+    status = db.Column(db.Enum('Booked', 'Completed', 'Cancelled', name='appointmentstatus'), default='Booked', nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    patient = db.relationship('Patient', backref=db.backref('appointments', lazy=True))
+    doctor = db.relationship('Doctor', backref=db.backref('appointments', lazy=True))
+
+class Treatment(db.Model):
+    id=db.Column(db.Integer,primary_key=True)
+    appointment_id = db.Column(db.Integer, db.ForeignKey('appointment.id'), nullable=False, unique=True)
+    diagnosis=db.Column(db.String(500),nullable=True)
+    prescription=db.Column(db.String(400),nullable=True)
+    further_tests=db.Column(db.String(500),nullable=True)
+    notes=db.Column(db.String(500),nullable=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    appointment = db.relationship('Appointment', backref=db.backref('treatment', uselist=False))
+
 
 @loginmanager.user_loader
 def load_user(id):

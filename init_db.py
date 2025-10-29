@@ -1,4 +1,4 @@
-from app import app,db,User
+from app import app,db,User,Department
 
 def admin_create():
     with app.app_context():
@@ -17,6 +17,16 @@ def admin_create():
             print("Admin added successfully")
         else:
             print("Admin already exists in the DB")
+        if not Department.query.first():
+            print("Creating non existing depts")
+            departments = ['Cardiology', 'Neurology', 'Oncology', 'Pediatrics', 'Orthopedics','Emergency','Radiology','Nephrology','Gynecology']
+            for dept_name in departments:
+                newdept = Department(deptname=dept_name)
+                db.session.add(newdept)
+            db.session.commit()
+            print("Departments created.")
+        else:
+            print("Departments already exist.")
 
 if __name__=="__main__":
     admin_create()
