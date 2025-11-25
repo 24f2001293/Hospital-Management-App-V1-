@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Hospital Management System{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('hello') }}">HMS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.role == 'admin' %}
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin__dashboard') }}">Admin Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin__dashboard') }}">Manage Patients</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('appointmentview') }}">View Appointments</a></li>
+                            {% elif current_user.role == 'doctor' %}
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('doctor__dashboard') }}">Doctor Dashboard</a></li>
+                        {% elif current_user.role == 'patient' %}
+                             <li class="nav-item"><a class="nav-link" href="{{ url_for('patient__dashboard') }}">My Dashboard</a></li>
+                             <li class="nav-item"><a class="nav-link" href="{{ url_for('history_of_patient') }}">View My Medical History</a></li>
+                             <li class="nav-item"><a class="nav-link" href="{{ url_for('profile_update') }}">Update My Profile</a></li>
+                             <li class="nav-item"><a class="nav-link" href="{{ url_for('find_doctor') }}">Find Doctor</a></li>
+
+                             
+
+                             {% endif %}
+
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('logout') }}">Logout</a></li>
+
+
+                        {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Login</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('register') }}">Register</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+
+    </main>
+    
+    <footer class="container mt-3 fixed-bottom text-center bg-white text-black opacity-100" >
+        <p>&copy; 2025 Hospital Management System</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+  </body>
+</html>

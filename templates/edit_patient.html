@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="col-md-6 offset-md-3 border rounded p-4 mt-4 mb-7">
+    <h2 class='text-center'>Edit Patient: {{ patient.first_name }} {{ patient.last_name }}</h2>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="mb-3">
+    {{ form.username.label(class="form-label fw-bold") }}
+    {{ form.username(class="form-control") }}
+</div>
+
+        <div class="mb-3">
+            {{ form.first_name.label(class="form-label fw-bold") }}
+            {{ form.first_name(class="form-control") }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form.last_name.label(class="form-label fw-bold") }}
+            {{ form.last_name(class="form-control") }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form.dob.label(class="form-label fw-bold") }}
+            {{ form.dob(class="form-control") }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form.contact_number.label(class="form-label fw-bold") }}
+            {{ form.contact_number(class="form-control") }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form.bloodgroup.label(class="form-label fw-bold") }}
+            {{ form.bloodgroup(class="form-control") }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form.allergies.label(class="form-label fw-bold") }}
+            {{ form.allergies(class="form-control") }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form.address.label(class="form-label fw-bold") }}
+            {{ form.address(class="form-control", rows=3) }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form.email.label(class="form-label fw-bold") }}
+            {{ form.email(class="form-control") }}
+        </div>
+        
+<div class="mb-3">
+    {{ form.password.label(class="form-label fw-bold") }}
+    {{ form.password(class="form-control",disabled=true) }}
+    <small class="text-muted">Leave blank to keep current password</small>
+</div>
+
+<div class="mb-3">
+    {{ form.confirm_password.label(class="form-label fw-bold") }}
+    {{ form.confirm_password(class="form-control",disabled=true) }}
+</div>
+        
+        <div class="text-center">
+            {{ form.submit(class="btn btn-primary rounded-pill") }}
+            <a href="{{ url_for('admin__dashboard') }}" class="btn btn-danger rounded-pill">Cancel</a>
+        </div>
+    </form>
+    <br><br>
+</div>
+{% endblock %}

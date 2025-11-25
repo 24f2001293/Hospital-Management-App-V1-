@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Medical History - {{ patient.first_name }} {{ patient.last_name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Medical History</h1>
+        </div>
+        <a href="{{ url_for('doctor__dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h3 class="mb-0">Patient Information</h3>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tr>
+                    <th width="20%">Name</th>
+                    <td>{{ patient.first_name }} {{ patient.last_name }}</td>
+                </tr>
+                <tr>
+                    <th>Contact</th>
+                    <td>{{ patient.contact_number }}</td>
+                </tr>
+                <tr>
+                    <th>Allergies</th>
+                    <td>{{ patient.allergies or "None Listed" }}</td>
+                </tr>
+                <tr>
+                    <th>Blood Group</th>
+                    <td>{{ patient.bloodgroup or "Not specified" }}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="mb-0">Treatment History with Dr. {{ doctor.first_name }} {{ doctor.last_name }}</h3>
+        </div>
+        <div class="card-body">
+            {% if treatments %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date</th>
+                                <th>Diagnosis</th>
+                                <th>Prescription</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for treatment in treatments %}
+                            <tr>
+                                <td>{{ treatment.appointment.appointment_datetime.date().strftime('%Y-%m-%d') }}</td>
+                                <td>{{ treatment.diagnosis or "-" }}</td>
+                                <td>{{ treatment.prescription or "-" }}</td>
+                                <td>{{ treatment.notes or "-" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted mb-0">No medical history recorded for this patient.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

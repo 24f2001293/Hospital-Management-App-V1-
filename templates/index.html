@@ -1,13 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Main Page</title>
-</head>
-<body>
+
+{% extends "base.html" %}
+
+{% block title %}Main Page{% endblock %}
+{% block content %}
+<div class='mb-3'>
     <h1>Hello! </h1>
     <h2>Sign In here!</h2>
     <p><b><a href="{{url_for('login')}}">Login</a> | <a href="{{url_for('register')}}">Register</a></b></p>
-</body>
-</html>
+</div>
+    {% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Availability{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Manage Your Availability</h2>
+        <a href="{{ url_for('doctor__dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+    
+    
+    <div class="table-responsive">
+        <table class="table table-bordered text-center" style="vertical-align: middle;">
+            <thead class="table-light">
+                <tr>
+                    <th>Date</th>
+                    <th>Morning (08:00 AM - 12:00 PM)</th>
+                    <th>Evening (04:00 PM - 09:00 PM)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for day in dates_in_week %}
+                <tr>
+                    <td>
+                        <strong>{{ day.strftime('%A') }}</strong><br>
+                        <small class="text-muted">{{ day.strftime('%d %b %Y') }}</small>
+                        {% if day == today %}
+                        <br><span class="badge bg-primary">Today</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <!-- Morning Slot Button -->
+                        {% if availability_schedule[day]['morning'] %}
+                            {% set morning_booked_count = doctor_availability_stats[day]['morning_booked'] %}
+                            {% if morning_booked_count > 0 %}
+                                <button class="btn btn-warning" disabled>
+                                    {{ morning_booked_count }}/4 Booked
+                                </button>
+                                <small class="text-muted d-block mt-1">Cannot remove booked slots</small>
+                            {% else %}
+                                <form method="POST" action="{{ url_for('availability') }}" class="d-grid">
+                                    <input type="hidden" name="date" value="{{ day.strftime('%Y-%m-%d') }}">
+                                    <input type="hidden" name="slot_type" value="morning">
+                                    <input type="hidden" name="action" value="remove">
+                                    <button type="submit" class="btn btn-danger">Remove Morning Block</button>
+                                </form>
+                            {% endif %}
+                        {% else %}
+                            <form method="POST" action="{{ url_for('availability') }}" class="d-grid">
+                                <input type="hidden" name="date" value="{{ day.strftime('%Y-%m-%d') }}">
+                                <input type="hidden" name="slot_type" value="morning">
+                                <input type="hidden" name="action" value="add">
+                                <button type="submit" class="btn btn-success">Add Morning Block</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <!-- Evening Slot Button -->
+                        {% if availability_schedule[day]['evening'] %}
+                            {% set evening_booked_count = doctor_availability_stats[day]['evening_booked'] %}
+                            {% if evening_booked_count > 0 %}
+                                <button class="btn btn-warning" disabled>
+                                    {{ evening_booked_count }}/5 Booked
+                                </button>
+                                <small class="text-muted d-block mt-1">Cannot remove booked slots</small>
+                            {% else %}
+                                <form method="POST" action="{{ url_for('availability') }}" class="d-grid">
+                                    <input type="hidden" name="date" value="{{ day.strftime('%Y-%m-%d') }}">
+                                    <input type="hidden" name="slot_type" value="evening">
+                                    <input type="hidden" name="action" value="remove">
+                                    <button type="submit" class="btn btn-danger">Remove Evening Block</button>
+                                </form>
+                            {% endif %}
+                        {% else %}
+                            <form method="POST" action="{{ url_for('availability') }}" class="d-grid">
+                                <input type="hidden" name="date" value="{{ day.strftime('%Y-%m-%d') }}">
+                                <input type="hidden" name="slot_type" value="evening">
+                                <input type="hidden" name="action" value="add">
+                                <button type="submit" class="btn btn-success">Add Evening Block</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

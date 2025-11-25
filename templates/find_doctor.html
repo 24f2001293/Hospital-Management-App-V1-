@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Find Doctor{% endblock %}
+{% block content %}
+<div class=''>
+    <h1 class='text-center'>Find a Doctor</h1>
+    <a href="{{ url_for('patient__dashboard') }} " class='btn btn-primary'>Back to Dashboard</a>
+    <div class='mt-4'>
+    <form method="GET" action="{{ url_for('find_doctor') }}" class='form-inline mb-4'>
+        <input type="text" name="search_name" placeholder="Search by name" value="{{ request.args.get('search_name', '') }}">
+        <select name="dept_filter">
+            <option value=""> All Department Options </option>
+            
+            {% for dept in departments %}
+                <option value="{{ dept.id }}" {% if request.args.get('dept_filter') == dept.id|string %}selected{% endif %}>
+                    {{ dept.deptname }}
+                </option>
+            {% endfor %}
+        </select>
+        
+        <button type="submit" class='btn btn-primary'>Search</button>
+        <a href="{{ url_for('find_doctor') }}" class='btn btn-outline-secondary'>Clear Filters</a>
+    </form>
+    <h2 class='text-center'>Search Results</h2>
+{% if doctors %}
+    <div class="row">
+        {% for doc in doctors %}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">{{ doc.first_name }} {{ doc.last_name }}</h5>
+                        <p class="card-text"><strong>Specialization:</strong> {{ doc.department.deptname }}</p>
+                        {% if doc.quals %}
+                            <p class="card-text"><strong>Qualifications:</strong> {{ doc.quals }}</p>
+                        {% endif %}
+                        {% if doc.bio %}
+                            <p class="card-text"><small class="text-muted">{{ doc.bio }}</small></p>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a href="{{ url_for('doc_availability_newpage', doc_id=doc.id) }}" class="btn btn-success w-100">
+                            Book Appointment
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <p>No doctors found matching your criteria.</p>
+    {% endif %}
+        </div>
+        </div>
+        {%endblock%}

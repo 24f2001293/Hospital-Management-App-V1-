@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Doctor{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow-sm border-0 rounded-3">
+    <div class="card-body">
+      <h2 class="text-center mb-4">
+        Edit Profile for Dr. {{ doctor.first_name }} {{ doctor.last_name }}
+      </h2>
+
+      <form method="POST" action="">
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+          {{ form.email.label(class="form-label") }}
+          {{ form.email(class="form-control", size=32) }}
+          {% for error in form.email.errors %}
+            <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.first_name.label(class="form-label") }}
+          {{ form.first_name(class="form-control", size=32) }}
+          {% for error in form.first_name.errors %}
+            <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.last_name.label(class="form-label") }}
+          {{ form.last_name(class="form-control", size=32) }}
+          {% for error in form.last_name.errors %}
+            <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.department.label(class="form-label") }}
+          {{ form.department(class="form-select") }}
+          {% for error in form.department.errors %}
+            <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.quals.label(class="form-label") }}
+          {{ form.quals(class="form-control", size=32) }}
+          {% for error in form.quals.errors %}
+            <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.bio.label(class="form-label") }}
+          {{ form.bio(class="form-control", rows=4, cols=35) }}
+          {% for error in form.bio.errors %}
+            <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-4">
+          {{ form.submit(class="btn btn-primary") }}
+          <a href="{{ url_for('admin__dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Patient{% endblock %}
+
+{% block content %}
+<div>
+    <H1> Confirm Deletion</H1>
+    <p> Are you sure you want to delete the profie of {{ patient.first_name }} {{ patient.last_name }} <b>permanently</b>?
+    <form action="{{ url_for('delete_patient', patient_id=patient.id) }}" method="POST">
+        <button type="submit" class='btn btn-danger'>Yes, Delete This Patient</button>        
+        <a href="{{ url_for('admin__dashboard') }} " class='btn btn-primary'>Cancel</a>
+    </form>
+</div>
+{%endblock%}

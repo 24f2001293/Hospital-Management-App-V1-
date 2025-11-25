@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Appointment List{% endblock %}
+{% block content %}
+<div>
+    <div class='border rounded p-4 mb-3 border-black'>
+        <h3 class='text-center'> All Appointments</h3>
+            <form method="GET" action="{{ url_for('appointmentview') }}">
+        <input type="text" name="search_query" placeholder="Search by Patient/Doctor Name" value="{{ request.args.get('search_query', '') }}">
+        <select name='status_filter'>
+            <option value="" {% if not request.args.get('status_filter') %}selected{% endif %}>-- All Statuses --</option>
+            <option value="Booked" {% if request.args.get('status_filter') == 'Booked' %}selected{% endif %}>Booked</option>
+            <option value="Completed" {% if request.args.get('status_filter') == 'Completed' %}selected{% endif %}>Completed</option>
+            <option value="Cancelled" {% if request.args.get('status_filter') == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+        </select>
+        <button type="submit" class='btn btn-primary'>Search</button>
+        <a href="{{ url_for('appointmentview') }}" class='btn btn-secondary'>Clear</a>
+    </form>
+    <table class='table table-bordered'>
+        <tr>
+            <th scope='col'>Patient Name</th>
+            <th scope='col'>Doctor Name</th>
+            <th scope='col'>Department</th>
+            <th scope='col'>Date & Time</th>
+            <th scope='col'>Status</th>
+        </tr>
+        {% for appointment in appointments %}
+            <tr>
+                <td scope="row">{{ appointment.patient.first_name }} {{ appointment.patient.last_name }} </td>
+                <td> {{ appointment.doctor.first_name }} {{ appointment.doctor.last_name }} </td>
+                <td>{{ appointment.doctor.department.deptname }}</td>
+                <td> {{ appointment.appointment_datetime.strftime('%Y-%m-%d') }} </td>
+                <td> {{ appointment.status }} </td>
+            </tr>
+        {% endfor %}
+        </table>
+
+    <div class="text-center mt-3">
+        <a href="{{ url_for('admin__dashboard') }}" class="btn btn-outline-primary">
+            Back to Dashboard
+        </a>
+    </div>
+
+{%endblock%}

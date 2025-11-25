@@ -1,25 +1,145 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register Page</title>
-</head>
-<body>
-    <h1>Register Here!</h1>
+
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+{% block content %}
+<style>
+body {
+  padding-bottom: 80px; 
+}
+</style>
+<div class='col-md-6 offset-md-3 mb-6 border-2 border rounded p-4 mt-4 border-dark'>
+    <div class='mb-4'>
+    <h1 class='text-center'>Register Here!</h1>
+    </div>
     <form action="{{url_for('register')}}" method='post'>
-        <label for='username'>Username: </label>
-        <input type='text' id='username' name='username'><br>
+        {{ form.hidden_tag() }}
+
+        <div class='mb-0.5'>
+            {{ form.username.label(class="form-label fw-bold") }}
+            {{ form.username(class="form-control border-black") }}
+            {% if form.username.errors %}
+                {% for error in form.username.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+        </div>
+        <div class='mb-1'>
+            {{ form.email.label(class="form-label fw-bold") }}
+            {{ form.email(class="form-control border-black ") }}
+            {% if form.email.errors %}
+                {% for error in form.email.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
         
-        <label for='email'>Email:</label>
-        <input type="email" id="email" name="email" required><br><br>
+        <div class='mb-1'>
 
-        <label for="pass">Password: </label>
-        <input type="password" id="pass" name="password" required><br>
-        <button type="submit">Submit</button>
+            {{ form.password.label(class="form-label fw-bold") }}
+            {{ form.password(class="form-control border-black") }}
+            {% if form.password.errors %}
+                {% for error in form.password.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+        </div>
 
+        <div class='mb-1'> 
+            {{ form.confirm_password.label(class="form-label fw-bold") }}
+            {{ form.confirm_password(class="form-control border-black") }}
+            {% if form.confirm_password.errors %}
+                {% for error in form.confirm_password.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <div class='mb-1'>
+            {{ form.first_name.label(class="form-label fw-bold") }}
+            {{ form.first_name(class="form-control border-black") }}
+            {% if form.first_name.errors %}
+                {% for error in form.first_name.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+
+        </div>
+        
+        <div class='mb-1'> 
+            {{ form.last_name.label(class="form-label fw-bold") }}
+            {{ form.last_name(class="form-control border-black") }}
+            {% if form.last_name.errors %}
+                {% for error in form.last_name.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+
+        </div>
+        <div class='mb-1'>
+            {{ form.dob.label(class="form-label fw-bold") }}
+            {{ form.dob(class="form-control border-black") }}
+            {% if form.dob.errors %}
+                {% for error in form.dob.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+
+        </div>
+        <div class='mb-1'>
+            {{ form.contact_number.label(class="form-label fw-bold") }}
+            {{ form.contact_number(class="form-control border-black") }}
+            {% if form.contact_number.errors %}
+                {% for error in form.contact_number.errors %}
+                    <span>{{ error }}</span>
+                {% endfor %}
+            {% endif %}
+
+        </div>
+
+        <div class='mb-1'>
+            {{ form.bloodgroup.label(class="form-label fw-bold") }}
+            {{ form.bloodgroup(class="form-control border-black") }}
+            {% if form.bloodgroup.errors %}
+                {% for error in form.bloodgroup.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+
+        </div>
+
+        <div class='mb-1'>
+            {{ form.allergies.label(class="form-label fw-bold") }}
+            {{ form.allergies(class="form-control border-black") }}
+            {% if form.allergies.errors %}
+                {% for error in form.allergies.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+
+        </div>
+
+
+        <div class='mb-1'>
+            {{ form.address.label(class="form-label fw-bold") }}
+            {{ form.address(class="form-control border-black") }}
+            {% if form.address.errors %}
+                {% for error in form.address.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+
+        </div>
+        <div class='text-center'>
+            {{ form.submit(class="btn btn-primary rounded-pill") }}
+        </div>
     </form>
+        <div class="text-center mt-4 mb-6">
+
     <h3>Already have an account? </h3>
-    <a href="{{ url_for('login') }}">Login Here</a>
-</body>
-</html>
+    <a href="{{ url_for('login') }}" class="btn btn-outline-dark rounded-pill">Login Here</a>
+        </div>
+
+</div>
+{% endblock %}

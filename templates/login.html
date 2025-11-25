@@ -1,22 +1,43 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Page</title>
-</head>
-<body>
-    <h1>Login Here!</h1>
-        <form action="{{url_for('login')}}" method='post'>
-        <label for='username'>Username: </label>
-        <input type='text' id='username' name='username' required><br>
-        <label for="pass">Password: </label>
-        <input type="password" id="pass" name="password" required><br>
-        <button type="submit" value='Login'>Submit</button>
+
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="col-md-6 offset-md-3  border-2 border rounded p-4 mt-4 border-dark">
+
+    <h1 class='text-center mb-4'>Login Here!</h1>
+    <form method="POST" action="{{ url_for('login') }}">
+        {{ form.hidden_tag() }}
+        <div class='mb-3'>
+            {{ form.username.label(class="form-label fw-bold") }}
+            {{ form.username(class="form-control border-black") }}
+            {% if form.username.errors %}
+                {% for error in form.username.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+        </div>
+        
+        <div class='mb-3'>
+
+            {{ form.password.label(class="form-label fw-bold") }}
+            {{ form.password(class="form-control border-black") }}
+            {% if form.password.errors %}
+                {% for error in form.password.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+        </div>  
+    
+        <div class='mb-3 text-center'>
+            {{ form.submit(class="btn btn-primary") }}
+        </div>
 
     </form>
+    <div class="text-center mt-4">
+        <h5 class="mb-2">Haven't registered?</h5>
+        <a href="{{ url_for('register') }}" class="btn btn-outline-dark rounded-pill">Register here</a>
+    </div>
 
-    <h4>Haven't registered? </h4> 
-    <a href="{{ url_for('register') }}">Register here</a>
-</body>
-</html>
+</div>
+{% endblock %}

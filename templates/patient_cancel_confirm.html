@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Cancel Appointment{% endblock %}
+
+{% block content %}
+<div>
+    <h1>Confirm Appointment Cancellation</h1>
+    <p> Are you sure you wish to cancel your appointment with Doctor {{ appointment.doctor.first_name }} {{ appointment.doctor.last_name }} on {{ appointment.appointment_datetime.strftime('%A, %B %d, %Y') }} ?
+    </p>
+    <form action="{{ url_for('patient_cancel_appointment_confirm', appointment_id=appointment.id) }}" method="POST">
+    
+    <button type="submit" class='btn btn-danger'>Yes, Cancel The Appointment</button>
+    
+    <a href="{{ url_for('patient__dashboard') }}" class='btn btn-primary'>No, Keep My Appointment</a>
+
+    </form>
+</div>
+{%endblock%}

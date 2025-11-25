@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Doctor Dashboard{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="text-center">Welcome Dr {{ current_user.doctor.first_name }} {{ current_user.doctor.last_name }}</h1>
+        </div>
+        <div>
+            <a href="{{ url_for('logout') }}" class="btn btn-outline-secondary me-2">Logout</a>
+            <a href="{{ url_for('availability') }}" class="btn btn-primary">Manage Availability</a>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h3 class="mb-0">Your Upcoming Appointments</h3>
+        </div>
+        <div class="card-body">
+            {% if appointments %}
+                <table class="table table-bordered">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Patient Name</th>
+                            <th>Appointment Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in appointments %}
+                            <tr>
+                                <td>{{ appointment.patient.first_name }} {{ appointment.patient.last_name }}</td>
+                                <td>{{ appointment.appointment_datetime.strftime('%Y-%m-%d at %I:%M %p') }}</td>
+                                <td>
+                                    <a href="{{ url_for('consult', appointment_id=appointment.id) }}" class="btn btn-success btn-sm">Start Consultation</a>
+                                    <a href="{{ url_for('cancel_appointment', appointment_id=appointment.id) }}" class="btn btn-danger btn-sm">Cancel</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="text-muted mb-0">You have no upcoming appointments.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="mb-0">Assigned Patients</h3>
+        </div>
+        <div class="card-body">
+            {% if assigned_patients %}
+                <table class="table table-bordered">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Patient Name</th>
+                            <th>Contact</th>
+                            <th>Last Visit</th>
+                            <th>Total Visits</th>
+                            <th>Medical History</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for patient_data in assigned_patients %}
+                        <tr>
+                            <td>{{ patient_data.patient.first_name }} {{ patient_data.patient.last_name }}</td>
+                            <td>{{ patient_data.patient.contact_number }}</td>
+                            <td>
+                                {% if patient_data.last_visit %}
+                                    {{ patient_data.last_visit.strftime('%Y-%m-%d') }}
+                                {% else %}
+                                    Never
+                                {% endif %}
+                            </td>
+                            <td>{{ patient_data.total_visits }}</td>
+                            <td>
+                                <a href="{{ url_for('patient_medical_history', patient_id=patient_data.patient.id) }}" class="btn btn-info btn-sm">
+                                    View Medical History
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="text-muted mb-0">No patients have been assigned to you yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Patient History{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center mb-4">Your Medical History</h1>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Doctor</th>
+                <th scope="col">Department</th>
+                <th scope="col">Diagnosis</th>
+                <th scope="col">Prescription</th>
+                <th scope="col">Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if appointments %}
+                {% for appointment in appointments %}
+                    <tr>
+                        <td class="text-center">{{ appointment.appointment_datetime.strftime('%Y-%m-%d')  }}</td>
+                        <td>{{ appointment.doctor.first_name }} {{ appointment.doctor.last_name }}</td>
+                        <td>{{ appointment.doctor.department.deptname }}</td>
+                        {% if appointment.treatment %}
+                            <td>{{ appointment.treatment.diagnosis }}</td>
+                            <td>{{ appointment.treatment.prescription }}</td>
+                            <td>
+                                {% if appointment.treatment.notes %}
+                                    {{ appointment.treatment.notes }}
+                                {% else %}
+                                    <em>No notes</em>
+                                {% endif %}
+                            </td>
+                        {% else %}
+                            <td colspan="3" class="text-center text-muted">
+                                Treatment details not yet available
+                            </td>
+                        {% endif %}
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted">
+                        You have no past completed appointments.
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+    <div class="text-center mt-3">
+        <a href="{{ url_for('patient__dashboard') }}" class="btn btn-secondary">Go back to dashboard</a>
+    </div>
+</div>
+{% endblock %}

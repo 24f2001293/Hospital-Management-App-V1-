@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Dr. {{ doctor.first_name }} {{ doctor.last_name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <a href="{{ url_for('department_details', dept_id=department.id) }}" class="btn btn-secondary">Back to {{ department.deptname }}</a>
+        </div>
+        <div>
+            <a href="{{ url_for('doc_availability_newpage', doc_id=doctor.id) }}" class="btn btn-success">Book Appointment</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0">Dr. {{ doctor.first_name }} {{ doctor.last_name }}</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Department:</strong> {{ department.deptname }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Qualifications:</strong> {{ doctor.quals or 'Not specified' }}
+                        </div>
+                    </div>
+                    
+                    {% if doctor.bio %}
+                    <div class="mb-3">
+                        <strong>About Dr. {{ doctor.last_name }}:</strong>
+                        <p class="mt-2">{{ doctor.bio }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="mt-4">
+                        <h5>Contact Information</h5>
+                        <p class="text-muted">Please book an appointment to consult with the doctor.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+</div>
+{% endblock %}

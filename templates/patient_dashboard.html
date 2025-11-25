@@ -1,12 +1,62 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Patient Dashboard</title>
-</head>
-<body>
-    <h1>THIS IS PLACEHOLDER FOR PATIENT DASHBOARD</h1>
-    
-    <a href="{{ url_for('logout') }}">Logout</a>
-</body>
-</html>
+
+{% extends "base.html" %}
+
+{% block title %}Patient Dashboard{% endblock %}
+{% block content %}
+<div>
+    <h1 class='text-center'>Your Dashboard</h1>
+
+<h1 class='text-center'> Departments</h1>
+    <div class="list-group"  style="max-height: 300px; overflow-y: auto;">
+        {% for dept in departments %}
+            <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                <div class='flex-grow-1'>
+                    <h5 class="mb-1">{{ dept.deptname }}</h5>
+                    <p class="mb-1">{{ dept.description or "No description available." }}</p>
+                </div>
+                <a href="{{ url_for('department_details', dept_id=dept.id) }}" class="btn btn-primary">View Details</a>
+            </div>
+        {% endfor %}
+    </div>
+
+
+    <h2 class='mt-5 text-center'>Your Upcoming Appointments</h2>
+    {% if appointments %}
+        <table class='table table-bordered table-hover'>
+            <thead>
+                <tr>
+                    <th scope='col'>Date</th>
+                    <th scope='col'>Time</th>
+                    <th scope='col'>Doctor</th>
+                    <th scope='col'>Department</th>
+                    <th scope='col'>Status</th>
+                    <th scope='col'>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td scope='row'>{{appointment.appointment_datetime.strftime('%Y-%m-%d')}}</td>
+                    <td>{{  appointment.appointment_datetime.strftime('%I:%M %p') }}</td>
+                    <td>Dr. {{ appointment.doctor.first_name }} {{ appointment.doctor.last_name }}</td>
+                    <td>{{ appointment.doctor.department.deptname }}</td>
+                    <td>
+                        {{ appointment.status }}
+
+
+                    </td>
+                    <td>
+                       <a href="{{ url_for('patient_cancel_appointment', appointment_id=appointment.id) }} " class='btn btn-danger'>Cancel</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>You have no upcoming appointments.</p>
+    {% endif %}
+    </table>
+     <br><br>
+    </div>
+
+    {% endblock%}

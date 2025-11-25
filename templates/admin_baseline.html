@@ -1,0 +1,184 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div>
+    
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card text-center p-3 mb-3">
+                <h2>{{ docs }}</h2>
+                <p class="text-muted">Total Doctors</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center p-3 mb-3">
+                <h2>{{ patient }}</h2>
+                <p class="text-muted">Total Patients</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center p-3 mb-3">
+                <h2>{{ appointment }}</h2>
+                <p class="text-muted">Total Appointments</p>
+            </div>
+        </div>
+    </div>
+
+        </div>        
+    <br>
+
+<div class="border rounded p-3">
+        <H3 class='text-center'>Registered Doctors</H3>
+            
+    <form method='GET' action="{{ url_for('admin__dashboard') }}">
+    <input type='text' name='search_query' placeholder='Search by name ' value= "{{ request.args.get('search_query', '' )}}">
+
+    <select name='dept_filter'>
+        <option value= "">All Departments </option>
+        {% for dept in departments %}
+        
+        <option value = "{{ dept.id }}" {% if request.args.get('dept_filter') | int == dept.id %}selected{% endif %}>
+                    {{ dept.deptname }}
+                </option>
+        {% endfor %}
+            </select>
+        <button type="submit" class='btn btn-primary'>Search</button>
+        <a href="{{ url_for('admin__dashboard') }} " class='btn btn-primary'>Clear</a>
+      
+    <a href="{{ url_for('add_doctor') }} " class="btn btn-success align-center text-end">Add New Doctor</a>
+        </form>
+<table class="table table-bordered">
+    <tr>
+    <th scope="col">ID</th>
+    <th scope="col">Full Name</th>
+    <th scope="col">Specialization</th>
+    <th scope="col">Email</th>
+    <th scope="col">Status</th> 
+    <th scope="col">Actions</th>
+    </tr>
+    {% for doc in doctors %}
+        <tr>
+            <td scope="row">{{ doc.id }}</td>
+            <td>Dr. {{ doc.first_name }} {{ doc.last_name }}</td>
+            
+            <td >{{ doc.department.deptname }}</td>
+            <td>{{ doc.user.email }}</td>
+                            <td>
+                    {% if doc.user.is_active %}
+                        <span class="badge bg-success">Active</span>
+                    {% else %}
+                        <span class="badge bg-danger">Deactivated</span>
+                    {% endif %}
+
+            <td> 
+                <a href="{{ url_for('edit_doctor', doctor_id=doc.id) }}" class='btn btn-primary'>Edit</a>
+                <a href="{{ url_for('delete_doctor_confirm', doctor_id=doc.id) }}" class='btn btn-danger'>Delete</a>
+                                    <form action="{{ url_for('toggle_user_status', user_id=doc.user.id) }}" method="POST" style="display:inline;">
+                        {% if doc.user.is_active %}
+                            <button type="submit" class="btn btn-sm btn-warning">Deactivate</button>
+                        {% else %}
+                            <button type="submit" class="btn btn-sm btn-success">Activate</button>
+                        {% endif %}
+                    </form>
+
+            </td>
+        </tr>
+    {% endfor %}
+    </table>
+</div>
+<div class="border rounded p-3 mt-4">
+     <h3 class='text-center'>Manage Patients</h3>
+
+    <form method="GET" action="{{ url_for('admin__dashboard') }}">
+        <input type="text" name="patient_search" placeholder="Search by name, email, contact" value="{{ request.args.get('patient_search', '') }}">
+        <button type="submit" class='btn btn-primary'>Search</button>
+        <a href="{{ url_for('admin__dashboard') }}" class='btn btn-primary'>Clear</a>
+    </form>
+    
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Full Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Contact Number</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for patient in patients_list %}
+            <tr>
+                <td>{{ patient.id }}</td>
+                <td>{{ patient.first_name }} {{ patient.last_name }}</td>
+                <td>{{ patient.user.email }}</td>
+                <td>{{ patient.contact_number }}</td>
+                                <td>
+                    {% if patient.user.is_active %}
+                        <span class="badge bg-success">Active</span>
+                    {% else %}
+                        <span class="badge bg-danger">Deactivated</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="{{ url_for('edit_patient', patient_id=patient.id) }}" class="btn btn-sm btn-primary">Edit</a>
+                    <a href="{{ url_for('delete_patient_confirm', patient_id=patient.id) }}" class='btn btn-danger'>Delete</a>
+                                        <form action="{{ url_for('toggle_user_status', user_id=patient.user.id) }}" method="POST" style="display:inline;">
+                        {% if patient.user.is_active %}
+                            <button type="submit" class="btn btn-sm btn-warning">Deactivate</button>
+                        {% else %}
+                            <button type="submit" class="btn btn-sm btn-success">Activate</button>
+                        {% endif %}
+                    </form>
+
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No patients found matching your criteria.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="border rounded p-3 mt-4 mb-5">
+    <h3 class='text-center'>Manage Appointments</h3>
+                <form method="GET" action="{{ url_for('admin__dashboard') }}">
+        <input type="text" name="appointmentsearch" placeholder="Search by Patient/Doctor Name" value="{{ request.args.get('appointmentsearch', '') }}">
+        <select name='status_filter'>
+            <option value="" {% if not request.args.get('status_filter') %}selected{% endif %}>-- All Statuses --</option>
+            <option value="Booked" {% if request.args.get('status_filter') == 'Booked' %}selected{% endif %}>Booked</option>
+            <option value="Completed" {% if request.args.get('status_filter') == 'Completed' %}selected{% endif %}>Completed</option>
+            <option value="Cancelled" {% if request.args.get('status_filter') == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+        </select>
+        <button type="submit" class='btn btn-primary'>Search</button>
+        <a href="{{ url_for('admin__dashboard') }}" class='btn btn-primary'>Clear</a>
+    </form>
+    <table class='table table-bordered'>
+        <tr>
+            <th scope='col'>Patient Name</th>
+            <th scope='col'>Doctor Name</th>
+            <th scope='col'>Department</th>
+            <th scope='col'>Date & Time</th>
+            <th scope='col'>Status</th>
+        </tr>
+        {% for appointment in appointments %}
+            <tr>
+                <td scope="row">{{ appointment.patient.first_name }} {{ appointment.patient.last_name }} </td>
+                <td> {{ appointment.doctor.first_name }} {{ appointment.doctor.last_name }} </td>
+                <td>{{ appointment.doctor.department.deptname }}</td>
+                <td> {{ appointment.appointment_datetime.strftime('%Y-%m-%d %I:%M %p' ) }} </td>
+                <td> {{ appointment.status }} </td>
+            </tr>
+        {% endfor %}
+        </table>
+
+    <br>
+    </div>
+</div>
+{% endblock %}

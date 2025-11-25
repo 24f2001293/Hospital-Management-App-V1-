@@ -1,0 +1,54 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Doctor Availability - {{ doctor.first_name }} {{ doctor.last_name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">Book an Appointment with Dr. {{ doctor.first_name }} {{ doctor.last_name }}</h1>
+    <p>Department: {{ doctor.department.deptname }}</p>
+    <hr>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="row">
+        {% for day in dates_in_week %}
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <strong>{{ day.strftime('%A, %d %b') }}</strong>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        {% if day in availability_schedule and availability_schedule[day] %}
+                            {% for slot in availability_schedule[day] %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    {{ slot.time.strftime('%I:%M %p') }}
+                                    
+                                    {% if slot.is_available %}
+                                        <form action="{{ url_for('book_appointment_confirm') }}" method="POST" class="d-inline">
+                                            <input type="hidden" name="doctor_id" value="{{ doctor.id }}">
+                                            <input type="hidden" name="appointment_date" value="{{ day.strftime('%Y-%m-%d') }}">
+                                            <input type="hidden" name="appointment_time" value="{{ slot.time.isoformat() }}">
+                                            <button type="submit" class="btn btn-sm btn-success">Book Now</button>
+                                        </form>
+                                    {% else %}
+                                        <span class="badge bg-danger">Booked</span>
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
+                        {% else %}
+                            <li class="list-group-item text-muted">No slots available</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
