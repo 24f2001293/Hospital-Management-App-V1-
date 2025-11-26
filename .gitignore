@@ -9,9 +9,6 @@ env/
 
 .env
 
-*.db
-*.sqlite3
-instance/
 
 .DS_Store
 Thumbs.db
